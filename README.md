@@ -18,12 +18,12 @@ scvoice2 is an enhanced version of SeisComP's `scvoice` module with comprehensiv
 
 | Code | Language | Example Output |
 |------|----------|----------------|
-| `en` | English | "earthquake, 5 minutes ago, Northern Turkey, magnitude 5.2, depth 10 kilometers" |
-| `tr` | Turkish (Türkçe) | "deprem, 5 dakika önce, Northern Turkey, büyüklük 5.2, derinlik 10 kilometre" |
-| `de` | German (Deutsch) | "Erdbeben, vor 5 Minuten, Northern Turkey, Magnitude 5.2, Tiefe 10 Kilometer" |
-| `es` | Spanish (Español) | "terremoto, hace 5 minutos, Northern Turkey, magnitud 5.2, profundidad 10 kilómetros" |
-| `id` | Indonesian | "gempa bumi, 5 menit yang lalu, Northern Turkey, magnitudo 5.2, kedalaman 10 kilometer" |
-| `ar` | Arabic (العربية) | "زلزال, منذ 5 دقائق, Northern Turkey, القوة 5.2, العمق 10 كيلومتر" |
+| `en` | English | "earthquake, 5 minutes ago, Southern California, magnitude 5.2, depth 10 kilometers" |
+| `tr` | Turkish (Türkçe) | "deprem, 5 dakika önce, Ege Denizi, büyüklük 5.2, derinlik 10 kilometre" |
+| `de` | German (Deutsch) | "Erdbeben, vor 5 Minuten, Süddeutschland, Magnitude 5.2, Tiefe 10 Kilometer" |
+| `es` | Spanish (Español) | "terremoto, hace 5 minutos, Costa de Chile, magnitud 5.2, profundidad 10 kilómetros" |
+| `id` | Indonesian | "gempa bumi, 5 menit yang lalu, Sumatra Barat, magnitudo 5.2, kedalaman 10 kilometer" |
+| `ar` | Arabic (العربية) | "زلزال, منذ 5 دقائق, البحر الأحمر, القوة 5.2, العمق 10 كيلومتر" |
 
 ## Installation
 
