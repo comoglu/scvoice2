@@ -223,12 +223,12 @@ class VoiceAlert(client.Application):
             return False
 
         try:
-            self._newWhenFirstSeen = self.configGetBool("firstNew")
+            self._newWhenFirstSeen = self.configGetBool("scvoice2.firstNew")
         except BaseException:
             pass
 
         try:
-            agencyIDs = self.configGetStrings("agencyIDs")
+            agencyIDs = self.configGetStrings("scvoice2.agencyIDs")
             for item in agencyIDs:
                 item = item.strip()
                 if item not in self._agencyIDs:
@@ -244,7 +244,7 @@ class VoiceAlert(client.Application):
 
         # Language configuration
         try:
-            self._language = self.configGetString("language")
+            self._language = self.configGetString("scvoice2.language")
         except BaseException:
             pass
 
@@ -261,12 +261,12 @@ class VoiceAlert(client.Application):
         logging.info(f"Using language: {self._language}")
 
         try:
-            self._eventDescriptionPattern = self.configGetString("poi.message")
+            self._eventDescriptionPattern = self.configGetString("scvoice2.poi.message")
         except BaseException:
             pass
 
         try:
-            self._citiesMaxDist = self.configGetDouble("poi.maxDist")
+            self._citiesMaxDist = self.configGetDouble("scvoice2.poi.maxDist")
         except BaseException:
             pass
 
@@ -276,7 +276,7 @@ class VoiceAlert(client.Application):
             pass
 
         try:
-            self._citiesMinPopulation = self.configGetInt("poi.minPopulation")
+            self._citiesMinPopulation = self.configGetInt("scvoice2.poi.minPopulation")
         except BaseException:
             pass
 
@@ -294,7 +294,7 @@ class VoiceAlert(client.Application):
             self._ampScript = self.commandline().optionString("amp-script")
         except BaseException:
             try:
-                self._ampScript = self.configGetString("scripts.amplitude")
+                self._ampScript = self.configGetString("scvoice2.scripts.amplitude")
             except BaseException:
                 logging.warning("No amplitude script defined")
 
@@ -307,7 +307,7 @@ class VoiceAlert(client.Application):
             self._alertScript = self.commandline().optionString("alert-script")
         except BaseException:
             try:
-                self._alertScript = self.configGetString("scripts.alert")
+                self._alertScript = self.configGetString("scvoice2.scripts.alert")
             except BaseException:
                 logging.warning("No alert script defined")
 
@@ -320,7 +320,7 @@ class VoiceAlert(client.Application):
             self._eventScript = self.commandline().optionString("event-script")
         except BaseException:
             try:
-                self._eventScript = self.configGetString("scripts.event")
+                self._eventScript = self.configGetString("scvoice2.scripts.event")
                 logging.info(f"Using event script: {self._eventScript}")
             except BaseException:
                 logging.warning("No event script defined")
