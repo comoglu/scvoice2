@@ -8,7 +8,7 @@ scvoice2 is an enhanced version of SeisComP's `scvoice` module with comprehensiv
 
 ## Features
 
-- **6 Language Support**: English, Turkish, German, Spanish, Indonesian, Arabic
+- **7 Language Support**: English, Turkish, German, Spanish, Indonesian, Arabic, French
 - **Complete Translation**: All text including time expressions, magnitudes, and event descriptions
 - **Language-Aware Formatting**: Proper word order for each language
 - **Flexible TTS**: Works with Google TTS (gTTS) with offline espeak fallback
@@ -24,6 +24,7 @@ scvoice2 is an enhanced version of SeisComP's `scvoice` module with comprehensiv
 | `es` | Spanish (Español) | "terremoto, hace 5 minutos, Costa de Chile, magnitud 5.2, profundidad 10 kilómetros" |
 | `id` | Indonesian | "gempa bumi, 5 menit yang lalu, Sumatra Barat, magnitudo 5.2, kedalaman 10 kilometer" |
 | `ar` | Arabic (العربية) | "زلزال, منذ 5 دقائق, البحر الأحمر, القوة 5.2, العمق 10 كيلومتر" |
+| `fr` | French (Français) | "séisme, il y a 5 minutes, Alpes françaises, magnitude 5.2, profondeur 10 kilomètres" |
 
 ## Installation
 

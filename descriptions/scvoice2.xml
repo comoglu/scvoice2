@@ -7,7 +7,7 @@
 				<description>
 					Language for voice alerts. Supported languages: en (English),
 					tr (Turkish), de (German), es (Spanish), id (Indonesian),
-					ar (Arabic).
+					ar (Arabic), fr (French).
 					This affects all generated text including time expressions,
 					magnitude descriptions, and earthquake notifications.
 				</description>

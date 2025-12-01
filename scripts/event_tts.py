@@ -26,7 +26,8 @@ ESPEAK_VOICE = {
     'de': 'de',
     'es': 'es',
     'id': 'id',
-    'ar': 'ar'
+    'ar': 'ar',
+    'fr': 'fr'
 }
 # ---------------------
 
@@ -57,7 +58,8 @@ def main():
             'de': 'Ereignis aktualisiert, ',
             'es': 'Evento actualizado, ',
             'id': 'Pembaruan, ',
-            'ar': 'تحديث, '
+            'ar': 'تحديث, ',
+            'fr': 'Mise à jour, '
         }
         message_text = update_prefixes.get(LANG, 'Update, ') + message_text
 

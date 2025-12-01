@@ -105,6 +105,18 @@ TRANSLATIONS = {
         'ago': 'منذ',
         'and': 'و',
     },
+    'fr': {
+        'earthquake': 'séisme',
+        'preliminary': 'solution préliminaire',
+        'magnitude': 'magnitude',
+        'depth': 'profondeur',
+        'kilometers': 'kilomètres',
+        'hours': 'heures',
+        'minutes': 'minutes',
+        'seconds': 'secondes',
+        'ago': 'il y a',
+        'and': 'et',
+    },
 }
 
 
@@ -359,6 +371,8 @@ class VoiceAlert(client.Application):
                 return f"{hours} {t('hours')} {minutes} {t('minutes')} {t('ago')}"
             elif self._language == 'ar':
                 return f"{t('ago')} {hours} {t('hours')} {t('and')} {minutes} {t('minutes')}"
+            elif self._language == 'fr':
+                return f"{t('ago')} {hours} {t('hours')} {t('and')} {minutes} {t('minutes')}"
             else:  # English
                 return f"{hours} {t('hours')} {minutes} {t('minutes')} {t('ago')}"
 
@@ -375,6 +389,8 @@ class VoiceAlert(client.Application):
                 return f"{minutes} {t('minutes')} {t('ago')}"
             elif self._language == 'ar':
                 return f"{t('ago')} {minutes} {t('minutes')}"
+            elif self._language == 'fr':
+                return f"{t('ago')} {minutes} {t('minutes')}"
             else:  # English
                 return f"{minutes} {t('minutes')} {t('ago')}"
         else:
@@ -389,6 +405,8 @@ class VoiceAlert(client.Application):
             elif self._language == 'id':
                 return f"{seconds} {t('seconds')} {t('ago')}"
             elif self._language == 'ar':
+                return f"{t('ago')} {seconds} {t('seconds')}"
+            elif self._language == 'fr':
                 return f"{t('ago')} {seconds} {t('seconds')}"
             else:  # English
                 return f"{seconds} {t('seconds')} {t('ago')}"
