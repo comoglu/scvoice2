@@ -29,7 +29,7 @@ scvoice2 is an enhanced version of SeisComP's `scvoice` module with comprehensiv
 
 ### Requirements
 
-- SeisComP 3 or later
+- SeisComP 5 or later
 - Python 3.6+
 - gTTS (optional, for Google TTS): `pip3 install gtts`
 - mpg123 (optional, for audio playback): `apt-get install mpg123`
