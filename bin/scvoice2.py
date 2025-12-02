@@ -28,8 +28,14 @@ import sys
 import subprocess
 import traceback
 
+
 from seiscomp import client, core, datamodel, logging, seismology, system, math
 
+try:
+    import flinnengdahl
+    fe = flinnengdahl.FlinnEngdahl()
+except ImportError:
+    fe = None
 
 # Language translations dictionary
 TRANSLATIONS = {
@@ -346,6 +352,10 @@ class VoiceAlert(client.Application):
         else:
             logging.info(f"agencyIDs: {' '.join(self._agencyIDs)}")
 
+        if fe and self._language in fe.languages():
+            logging.debug("Setting flinnengdahl language to "+self._language)
+            fe.setLanguage(self._language)
+
         return True
 
     def translate(self, key):
@@ -617,9 +627,12 @@ Execute with Arabic language support
                 else:
                     newEvent = True
 
-            dsc = seismology.Regions.getRegionName(
-                org.latitude().value(), org.longitude().value()
-            )
+            lat, lon = org.latitude().value(), org.longitude().value()
+            if fe:
+                feregion = fe.name(lat, lon)
+            else:
+                feregion = seismology.Regions.getRegionName(lat, lon)
+            dsc = feregion
 
             if self._eventDescriptionPattern:
                 try:
@@ -631,9 +644,7 @@ Execute with Arabic language support
                     )
                     if city:
                         dsc = self._eventDescriptionPattern
-                        region = seismology.Regions.getRegionName(
-                            org.latitude().value(), org.longitude().value()
-                        )
+                        region = feregion
                         distStr = str(int(math.deg2km(dist)))
                         dsc = (
                             dsc.replace("@region@", region)
