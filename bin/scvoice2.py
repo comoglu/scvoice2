@@ -28,7 +28,6 @@ import sys
 import subprocess
 import traceback
 
-
 from seiscomp import client, core, datamodel, logging, seismology, system, math
 
 try:
@@ -50,6 +49,7 @@ TRANSLATIONS = {
         'seconds': 'seconds',
         'ago': 'ago',
         'and': 'and',
+        '.': '.',
     },
     'tr': {
         'earthquake': 'deprem',
@@ -62,6 +62,7 @@ TRANSLATIONS = {
         'seconds': 'saniye',
         'ago': 'önce',
         'and': 've',
+        '.': '.',
     },
     'de': {
         'earthquake': 'Erdbeben',
@@ -74,6 +75,7 @@ TRANSLATIONS = {
         'seconds': 'Sekunden',
         'ago': 'vor',
         'and': 'und',
+        '.': ',',
     },
     'es': {
         'earthquake': 'terremoto',
@@ -86,6 +88,7 @@ TRANSLATIONS = {
         'seconds': 'segundos',
         'ago': 'hace',
         'and': 'y',
+        '.': '.',
     },
     'id': {
         'earthquake': 'gempa bumi',
@@ -98,6 +101,7 @@ TRANSLATIONS = {
         'seconds': 'detik',
         'ago': 'yang lalu',
         'and': 'dan',
+        '.': '.',
     },
     'ar': {
         'earthquake': 'زلزال',
@@ -110,6 +114,7 @@ TRANSLATIONS = {
         'seconds': 'ثواني',
         'ago': 'منذ',
         'and': 'و',
+        '.': '.',
     },
     'fr': {
         'earthquake': 'séisme',
@@ -122,6 +127,7 @@ TRANSLATIONS = {
         'seconds': 'secondes',
         'ago': 'il y a',
         'and': 'et',
+        '.': '.',
     },
 }
 
@@ -361,6 +367,10 @@ class VoiceAlert(client.Application):
     def translate(self, key):
         """Get translation for a key in the configured language"""
         return TRANSLATIONS[self._language].get(key, key)
+
+    def formatMagnitude(self, m, decimals=1):
+        """Format the magnitude value"""
+        return str(round(m.magnitude().value(), decimals)).replace('.', TRANSLATIONS[self._language]['.'])
 
     def formatTimeAgo(self, dt):
         """Format time difference in the configured language"""
@@ -606,8 +616,8 @@ Execute with Arabic language support
             if not preliminary:
                 nmag = self._cache.get(datamodel.Magnitude, evt.preferredMagnitudeID())
                 if nmag:
-                    mag_value = nmag.magnitude().value()
-                    mag = f"{self.translate('magnitude')} {mag_value:.1f}"
+                    mag_value = self.formatMagnitude(nmag)
+                    mag = f"{self.translate('magnitude')} {mag_value}"
                 else:
                     if len(evt.preferredMagnitudeID()) > 0:
                         logging.warning(
