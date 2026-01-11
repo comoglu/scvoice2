@@ -35,6 +35,7 @@ scvoice2 is an enhanced version of SeisComP's `scvoice` module with comprehensiv
 - gTTS (optional, for Google TTS): `pip3 install gtts`
 - mpg123 (optional, for audio playback): `apt-get install mpg123`
 - espeak (optional, for offline fallback): `apt-get install espeak`
+- flinnengdahl library https://github.com/jsaul/flinnengdahl
 
 ### Quick Install
 

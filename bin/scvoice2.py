@@ -30,6 +30,11 @@ import traceback
 
 from seiscomp import client, core, datamodel, logging, seismology, system, math
 
+try:
+    import flinnengdahl
+    fe = flinnengdahl.FlinnEngdahl()
+except ImportError:
+    fe = None
 
 # Language translations dictionary
 TRANSLATIONS = {
@@ -44,6 +49,7 @@ TRANSLATIONS = {
         'seconds': 'seconds',
         'ago': 'ago',
         'and': 'and',
+        '.': '.',
     },
     'tr': {
         'earthquake': 'deprem',
@@ -56,6 +62,7 @@ TRANSLATIONS = {
         'seconds': 'saniye',
         'ago': 'önce',
         'and': 've',
+        '.': '.',
     },
     'de': {
         'earthquake': 'Erdbeben',
@@ -68,6 +75,7 @@ TRANSLATIONS = {
         'seconds': 'Sekunden',
         'ago': 'vor',
         'and': 'und',
+        '.': ',',
     },
     'es': {
         'earthquake': 'terremoto',
@@ -80,6 +88,7 @@ TRANSLATIONS = {
         'seconds': 'segundos',
         'ago': 'hace',
         'and': 'y',
+        '.': '.',
     },
     'id': {
         'earthquake': 'gempa bumi',
@@ -92,6 +101,7 @@ TRANSLATIONS = {
         'seconds': 'detik',
         'ago': 'yang lalu',
         'and': 'dan',
+        '.': '.',
     },
     'ar': {
         'earthquake': 'زلزال',
@@ -104,6 +114,7 @@ TRANSLATIONS = {
         'seconds': 'ثواني',
         'ago': 'منذ',
         'and': 'و',
+        '.': '.',
     },
     'fr': {
         'earthquake': 'séisme',
@@ -116,6 +127,7 @@ TRANSLATIONS = {
         'seconds': 'secondes',
         'ago': 'il y a',
         'and': 'et',
+        '.': '.',
     },
 }
 
@@ -346,11 +358,19 @@ class VoiceAlert(client.Application):
         else:
             logging.info(f"agencyIDs: {' '.join(self._agencyIDs)}")
 
+        if fe and self._language in fe.languages():
+            logging.debug("Setting flinnengdahl language to "+self._language)
+            fe.setLanguage(self._language)
+
         return True
 
     def translate(self, key):
         """Get translation for a key in the configured language"""
         return TRANSLATIONS[self._language].get(key, key)
+
+    def formatMagnitude(self, m, decimals=1):
+        """Format the magnitude value"""
+        return str(round(m.magnitude().value(), decimals)).replace('.', TRANSLATIONS[self._language]['.'])
 
     def formatTimeAgo(self, dt):
         """Format time difference in the configured language"""
@@ -596,8 +616,8 @@ Execute with Arabic language support
             if not preliminary:
                 nmag = self._cache.get(datamodel.Magnitude, evt.preferredMagnitudeID())
                 if nmag:
-                    mag_value = nmag.magnitude().value()
-                    mag = f"{self.translate('magnitude')} {mag_value:.1f}"
+                    mag_value = self.formatMagnitude(nmag)
+                    mag = f"{self.translate('magnitude')} {mag_value}"
                 else:
                     if len(evt.preferredMagnitudeID()) > 0:
                         logging.warning(
@@ -617,9 +637,12 @@ Execute with Arabic language support
                 else:
                     newEvent = True
 
-            dsc = seismology.Regions.getRegionName(
-                org.latitude().value(), org.longitude().value()
-            )
+            lat, lon = org.latitude().value(), org.longitude().value()
+            if fe:
+                feregion = fe.name(lat, lon)
+            else:
+                feregion = seismology.Regions.getRegionName(lat, lon)
+            dsc = feregion
 
             if self._eventDescriptionPattern:
                 try:
@@ -631,9 +654,7 @@ Execute with Arabic language support
                     )
                     if city:
                         dsc = self._eventDescriptionPattern
-                        region = seismology.Regions.getRegionName(
-                            org.latitude().value(), org.longitude().value()
-                        )
+                        region = feregion
                         distStr = str(int(math.deg2km(dist)))
                         dsc = (
                             dsc.replace("@region@", region)
